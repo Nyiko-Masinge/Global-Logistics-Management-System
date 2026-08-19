@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  sql-server-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: glms-sql
+    environment:
+      SA_PASSWORD: "${SA_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - glms_sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P $SA_PASSWORD -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  glms-backend-api:
+    build:
+      context: .
+      dockerfile: GLMS.API/Dockerfile
+    image: glms-api:latest
+    container_name: glms-api
+    depends_on:
+      sql-server-db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__GLMSConnection: "Server=sql-server-db,1433;Database=GLMS_DB;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+      Jwt__Key: "${JWT_KEY}"
+      Jwt__Issuer: "glms-backend-api"
+      Jwt__Audience: "glms-frontend-web"
+    ports:
+      - "8080:8080"
+
+  glms-frontend-web:
+    build:
+      context: .
+      dockerfile: "Global Logistics Management System/Dockerfile"
+    image: glms-web:latest
+    container_name: glms-web
+    depends_on:
+      - glms-backend-api
+    environment:
+      ApiSettings__BaseUrl: "http://glms-backend-api:8080"
+    ports:
+      - "8081:8081"
+
+volumes:
+  glms_sql_data:

@@ -1,0 +1,27 @@
+@model Global_Logistics_Management_System.Models.Contract
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Delete Contract";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="alert alert-danger shadow-sm mt-5">
+            <h4 class="alert-heading fw-bold"><i class="bi bi-exclamation-triangle-fill"></i> Are you sure?</h4>
+            <p>You are about to permanently delete <strong>Contract CT-@Model.Id</strong>.</p>
+            <hr />
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-light shadow-sm">Cancel</a>
+                    <button type="submit" class="btn btn-danger shadow-sm fw-bold">Acknowledge & Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+@model Global_Logistics_Management_System.Models.Client
+
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Create Client";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">New Client</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label text-muted fw-bold"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ContactDetails" class="form-label text-muted fw-bold">Contact Details</label>
+                        <input asp-for="ContactDetails" class="form-control" />
+                        <span asp-validation-for="ContactDetails" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Region" class="form-label text-muted fw-bold"></label>
+                        <input asp-for="Region" class="form-control" />
+                        <span asp-validation-for="Region" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 shadow-sm">Save Client</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

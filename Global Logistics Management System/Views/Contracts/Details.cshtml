@@ -1,0 +1,75 @@
+@model Global_Logistics_Management_System.Models.Contract
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Contract Details";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm border-0 mt-3">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Contract Overview CT-@Model.Id</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Client</dt>
+                    <dd class="col-sm-8 fw-semibold">@(Model.Client?.Name ?? "Unknown")</dd>
+
+                    <dt class="col-sm-4 text-muted">Status</dt>
+                    <dd class="col-sm-8 fw-bold">@Model.Status</dd>
+
+                    <dt class="col-sm-4 text-muted">Service Level</dt>
+                    <dd class="col-sm-8">@Model.ServiceLevel</dd>
+
+                    <dt class="col-sm-4 text-muted">Start Date</dt>
+                    <dd class="col-sm-8">@Model.StartDate.ToShortDateString()</dd>
+
+                    <dt class="col-sm-4 text-muted">End Date</dt>
+                    <dd class="col-sm-8">@Model.EndDate.ToShortDateString()</dd>
+
+                    <dt class="col-sm-4 text-muted">Legal Document</dt>
+                    <dd class="col-sm-8">
+                        @if(!string.IsNullOrEmpty(Model.PdfPath))
+                        {
+                            <a href="@Model.PdfPath" class="btn btn-sm btn-outline-info" target="_blank"><i class="bi bi-file-pdf"></i> View Registered Contract</a>
+                        }
+                        else
+                        {
+                            <span class="text-danger small">No File Exists</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+                <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">Back</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="d-flex gap-2">
+                        @if (Model.Status == "Draft" || Model.Status == "Pending" || Model.Status == "OnHold")
+                        {
+                            <form asp-action="UpdateStatus" method="post" class="d-inline mb-0">
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <input type="hidden" name="status" value="Active" />
+                                <button type="submit" class="btn btn-success btn-sm shadow-sm"><i class="bi bi-check-circle"></i> Approve</button>
+                            </form>
+                        }
+                        @if (Model.Status == "Active" || Model.Status == "Pending")
+                        {
+                            <form asp-action="UpdateStatus" method="post" class="d-inline mb-0">
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <input type="hidden" name="status" value="OnHold" />
+                                <button type="submit" class="btn btn-danger btn-sm shadow-sm"><i class="bi bi-x-circle"></i> Decline/Hold</button>
+                            </form>
+                        }
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm shadow-sm">Edit Core Params</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

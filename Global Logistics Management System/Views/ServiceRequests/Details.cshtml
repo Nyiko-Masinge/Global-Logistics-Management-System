@@ -1,0 +1,59 @@
+@model Global_Logistics_Management_System.Models.ServiceRequest
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Service Request Details";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm border-0 mt-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Request SR-@Model.Id Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4 text-muted">Status</div>
+                    <div class="col-md-8 fw-bold">
+                        <span class="badge bg-secondary">@Model.Status</span>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 text-muted">Parent Contract</div>
+                    <div class="col-md-8">
+                        <a asp-controller="Contracts" asp-action="Details" asp-route-id="@Model.ContractId" class="text-decoration-none fw-semibold">
+                            @(Model.Contract?.Client?.Name ?? "Unknown") — @(Model.Contract?.ServiceLevel ?? "Service")
+                            <span class="text-muted"> (CT-@Model.ContractId)</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 text-muted">Description</div>
+                    <div class="col-md-8 fst-italic">@Model.Description</div>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-md-6 border-end text-center">
+                        <h6 class="text-success text-uppercase">Est Cost USD</h6>
+                        <h3>$@Model.CostUSD</h3>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <h6 class="text-primary text-uppercase">Live Locked ZAR</h6>
+                        <h3>R @Model.CostZAR</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-light d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-outline-secondary">Go Back</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning shadow-sm">Manage Status</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@model Global_Logistics_Management_System.Models.ServiceRequest
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Delete Request";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="alert alert-danger mt-5 text-center shadow-sm">
+            <h4 class="fw-bold"><i class="bi bi-x-octagon"></i> Confirm Archiving</h4>
+            <p>You are moving to eliminate Service Request <strong>SR-@Model.Id</strong> (USD $@Model.CostUSD) from tracking.</p>
+            <hr />
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-around">
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger fw-bold">Permanent Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

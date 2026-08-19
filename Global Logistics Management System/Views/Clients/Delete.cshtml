@@ -1,0 +1,28 @@
+@model Global_Logistics_Management_System.Models.Client
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Delete Client";
+}
+
+<div class="row mt-5">
+    <div class="col-md-6 offset-md-3 text-center">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body text-danger">
+                <h1><i class="bi bi-trash"></i></h1>
+                <h4>Wiping Client Profile</h4>
+                <p class="text-muted">Deleting <strong>@Model.Name</strong> will orphan connected contracts visually depending on cascade. Reconfirm step.</p>
+                
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger btn-lg mt-3 w-100 shadow-sm">Confirm Wipedown</button>
+                    <a asp-action="Index" class="btn btn-light mt-2 d-block text-decoration-none border shadow-sm">Abort</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

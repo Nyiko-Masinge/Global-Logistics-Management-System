@@ -1,0 +1,43 @@
+@model Global_Logistics_Management_System.Models.Client
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Edit Client";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Editing Client: @Model.Name</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label text-muted fw-bold"></label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ContactDetails" class="form-label text-muted fw-bold">Contact Details</label>
+                            <input asp-for="ContactDetails" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Region" class="form-label text-muted fw-bold"></label>
+                            <input asp-for="Region" class="form-control" />
+                        </div>
+                    </div>
+                    <hr />
+                    <button type="submit" class="btn btn-success w-100 fw-bold shadow-sm">Update Information</button>
+                    <a asp-action="Index" class="btn btn-light w-100 mt-2">Go Back</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

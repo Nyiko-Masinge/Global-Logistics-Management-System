@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  glms-backend-api:
+    environment:
+      - Jwt__Key=${JWT_KEY}
+      - SA_PASSWORD=${SA_PASSWORD}
+      - ConnectionStrings__GLMSConnection=Server=sql-server-db,1433;Database=GLMS_DB;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;
+
+  sql-server-db:
+    environment:
+      - SA_PASSWORD=${SA_PASSWORD}
+      - ACCEPT_EULA=Y

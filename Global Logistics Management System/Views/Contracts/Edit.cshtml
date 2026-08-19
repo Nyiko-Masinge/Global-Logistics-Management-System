@@ -1,0 +1,82 @@
+@model Global_Logistics_Management_System.Models.Contract
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Edit Contract";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Edit Contract CT-@Model.Id</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <div asp-validation-summary="All" class="text-danger border p-2 mb-3 bg-light rounded shadow-sm fw-bold"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="ClientId" />
+                    <input type="hidden" asp-for="PdfPath" />
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Select Client</label>
+                        <select asp-for="ClientId" class="form-select shadow-sm" asp-items="ViewBag.Clients" disabled></select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="StartDate" class="form-label text-muted fw-bold">Start Date</label>
+                            <input asp-for="StartDate" type="date" class="form-control shadow-sm" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="EndDate" class="form-label text-muted fw-bold">End Date</label>
+                            <input asp-for="EndDate" type="date" class="form-control shadow-sm" />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Status" class="form-label text-muted fw-bold"></label>
+                            <select asp-for="Status" class="form-select shadow-sm">
+                                <option value="Draft">Draft</option>
+                                <option value="Active">Active</option>
+                                <option value="Expired">Expired</option>
+                                <option value="OnHold">OnHold</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ServiceLevel" class="form-label text-muted fw-bold">Service Level</label>
+                            <select asp-for="ServiceLevel" class="form-select shadow-sm">
+                                <option value="Standard">Standard</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Enterprise">Enterprise</option>
+                            </select>
+                            <span asp-validation-for="ServiceLevel" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted fw-bold">Replace Agreement (PDF Only) <small class="text-info">(Leave blank to keep existing)</small></label>
+                        <input type="file" name="pdfUpload" class="form-control shadow-sm" accept=".pdf" />
+                        @if (!string.IsNullOrEmpty(Model.PdfPath))
+                        {
+                            <a href="@Model.PdfPath" target="_blank" class="small mt-1 d-block text-decoration-none"><i class="bi bi-file-earmark-pdf"></i> View Current PDF</a>
+                        }
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">Save Changes</button>
+                        <a asp-action="Index" class="btn btn-light shadow-sm mt-2">Back to List</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

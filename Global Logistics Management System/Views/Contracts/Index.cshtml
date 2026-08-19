@@ -1,0 +1,85 @@
+@model IEnumerable<Global_Logistics_Management_System.Models.Contract>
+@{
+    ViewData["Title"] = "Active Contracts";
+
+    /*
+//       Code attribution
+//       This code was adapted from Bootstrap Documentation
+//       https://getbootstrap.com/docs/5.3/content/tables/
+//       1 January 2023, accessed 22 April 2026
+//       */
+}
+
+<!-- Display a header and conditionally show the Create button only to Administrators -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-success fw-bold mb-1">
+            <i class="bi bi-file-earmark-lock"></i> Contracts
+        </h2>
+        <p class="text-muted mb-0">Manage and monitor all freight and service agreements across regions.</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-success fw-bold">
+            <i class="bi bi-plus-lg"></i> New Contract
+        </a>
+    }
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="bg-light text-muted text-uppercase" style="font-size: 0.8rem; letter-spacing: 1px;">
+                <tr>
+                    <th>Contract</th>
+                    @if (User.IsInRole("Admin")) { <th>Client</th> }
+                    <th>Status</th>
+                    <th>Clearance</th>
+                    <th>Date Range</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Iterate through the list of contracts passed from the controller and display them in a tabular format -->
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">
+                            @(item.Client?.Name ?? "Unknown") — @(item.ServiceLevel ?? "Service")
+                            <span class="text-muted"> (CT-@item.Id)</span>
+                        </td>
+                        @if (User.IsInRole("Admin")) { <td>@(item.Client?.Name ?? "Unknown")</td> }
+                        
+                        <td>
+                            @if (item.Status == "Active") { <span class="badge bg-success shadow-sm">ACTIVE</span> }
+                            else if (item.Status == "Expired") { <span class="badge bg-danger shadow-sm">EXPIRED</span> }
+                            else if (item.Status == "Draft" || item.Status == "Pending") { <span class="badge bg-warning text-dark shadow-sm">@item.Status.ToUpper()</span> }
+                            else { <span class="badge bg-secondary shadow-sm">@item.Status.ToUpper()</span> }
+                        </td>
+                        <td>@item.ServiceLevel</td>
+                        <td class="text-muted" style="font-size: 0.9rem;">@item.StartDate.ToShortDateString() &rarr; @item.EndDate.ToShortDateString()</td>
+                        
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a>
+                            <!-- Restrict Edit and Delete operations strictly to users with the Admin role -->
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning ms-1"><i class="bi bi-pencil-square"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger ms-1"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-hdd-network display-4 d-block mb-3" style="opacity: 0.5;"></i>
+                            No contracts found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

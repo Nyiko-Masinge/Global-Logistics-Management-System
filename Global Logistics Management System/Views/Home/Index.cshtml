@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Command Center";
+
+    /*
+//       Code attribution
+//       This code was adapted from Bootstrap Documentation
+//       https://getbootstrap.com/docs/5.3/components/card/
+//       1 January 2023, accessed 22 April 2026
+//       */
+}
+
+<!-- The dashboard dynamically displays content based on the role of the user (Admin or Client) -->
+<div class="text-center mt-2 mb-5">
+    @if (ViewBag.Role == "Admin")
+    {
+        <h1 class="display-4 fw-bold text-dark mb-3">Dashboard</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">Welcome to the Global Logistics Management System (GLMS), a centralized platform designed to streamline contract management, service requests, and logistics operations.</p>
+    }
+    else
+    {
+        <h1 class="display-4 fw-bold text-dark mb-3">Client Dashboard</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">Welcome to the Global Logistics Management System (GLMS), a centralized platform designed to streamline contract management, service requests, and logistics operations.</p>
+    }
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Render summary cards for Administrators -->
+    @if (ViewBag.Role == "Admin")
+    {
+        <div class="col-md-4">
+            <div class="card glass-panel h-100 text-center py-4 action-card">
+                <i class="bi bi-people display-1 text-info mb-3"></i>
+                <h4 class="text-uppercase tracking-wide text-body">Total Clients</h4>
+                <div class="display-5 fw-bold text-body mt-2">@ViewBag.TotalClients</div>
+                <div class="text-muted small text-uppercase mt-2">Registered Organizations</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card glass-panel h-100 text-center py-4 action-card">
+                <i class="bi bi-file-earmark-lock display-1 text-success mb-3"></i>
+                <h4 class="text-uppercase tracking-wide text-body">Total Contracts</h4>
+                <div class="display-5 fw-bold text-body mt-2">@ViewBag.TotalContracts</div>
+                <div class="text-muted small text-uppercase mt-2">Active & Historic</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card glass-panel h-100 text-center py-4 action-card">
+                <i class="bi bi-card-checklist display-1 text-warning mb-3"></i>
+                <h4 class="text-uppercase tracking-wide text-body">Total Requests</h4>
+                <div class="display-5 fw-bold text-body mt-2">@ViewBag.TotalRequests</div>
+                <div class="text-muted small text-uppercase mt-2">Service Operations</div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- CLIENT DASHBOARD -->
+        <!-- Render specific contract and request summaries tailored for the currently logged-in Client -->
+        <div class="col-md-6">
+            <div class="card glass-panel h-100 p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-shield-check display-4 text-success me-4"></i>
+                    <div>
+                        <h4 class="mb-0 text-success text-uppercase">Your Contracts</h4>
+                        <div class="text-muted small">Your active agreements</div>
+                    </div>
+                </div>
+                <div class="display-1 fw-bold text-center text-body my-3">@ViewBag.ActiveContracts</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card glass-panel h-100 p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-list-task display-4 text-info me-4"></i>
+                    <div>
+                        <h4 class="mb-0 text-info text-uppercase">Your Requests</h4>
+                        <div class="text-muted small">Open service requests processing</div>
+                    </div>
+                </div>
+                <div class="display-1 fw-bold text-center text-body my-3">@ViewBag.OpenRequests</div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- SHARED ALERT PANEL -->
+<!-- Display alert panel if there are any contracts that are close to their expiration date -->
+@if (ViewBag.ExpiringSoonAlerts != null && ViewBag.ExpiringSoonAlerts.Count > 0)
+{
+    var alerts = (List<Global_Logistics_Management_System.Models.Contract>)ViewBag.ExpiringSoonAlerts;
+    <div class="card glass-panel border-danger mt-4 mb-5 shadow-lg">
+        <div class="card-header bg-transparent border-danger d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill text-danger fs-3 me-3"></i>
+            <h5 class="mb-0 text-danger text-uppercase">Alert: Contracts Expiring Soon</h5>
+        </div>
+        <div class="card-body">
+            <p class="text-body">The following contracts are nearing expiration and require attention:</p>
+            <ul class="list-group list-group-flush bg-transparent">
+                @foreach (var alert in alerts)
+                {
+                    <li class="list-group-item bg-transparent text-body border-secondary d-flex justify-content-between align-items-center">
+                        <span><strong class="text-warning">CT-@alert.Id</strong> - Expiration Warning</span>
+                        <span class="badge bg-danger rounded-pill">Ends: @alert.EndDate.ToShortDateString()</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

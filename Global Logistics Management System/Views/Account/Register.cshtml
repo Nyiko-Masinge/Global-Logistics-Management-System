@@ -1,0 +1,80 @@
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Register";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card shadow-sm border-0 mt-5">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Create an Account</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Full Name</label>
+                        <input name="fullName" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Email</label>
+                        <input name="email" type="email" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Password</label>
+                        <input name="password" type="password" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Register As</label>
+                        <select name="role" id="roleSelect" class="form-select">
+                            <option value="Client">Client</option>
+                            <option value="Admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div id="clientDetailsSection" class="border p-3 mb-3 bg-light rounded">
+                        <h6 class="text-muted fw-bold">Company Details (For Clients)</h6>
+                        <div class="mb-2">
+                            <label class="form-label small">Company Name</label>
+                            <input name="clientName" class="form-control form-control-sm" />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Region</label>
+                            <input name="clientRegion" class="form-control form-control-sm" />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Contact Number</label>
+                            <input name="clientContact" class="form-control form-control-sm" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 shadow-sm mt-3">Register</button>
+                    <p class="text-center mt-3"><a asp-action="Login">Already have an account? Login here.</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#roleSelect').change(function () {
+                if ($(this).val() === 'Admin') {
+                    $('#clientDetailsSection').slideUp();
+                } else {
+                    $('#clientDetailsSection').slideDown();
+                }
+            });
+        });
+    </script>
+}

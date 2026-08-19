@@ -1,0 +1,42 @@
+@{
+    /*
+//       Code attribution
+//       This code was adapted from Microsoft ASP.NET Core MVC Documentation
+//       https://learn.microsoft.com/en-us/aspnet/core/mvc/views/overview
+//       10 August 2022, accessed 22 April 2026
+//       */
+    ViewData["Title"] = "Login";
+}
+
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <div class="card shadow-sm border-0 mt-5">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Welcome Back</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Email</label>
+                        <input name="email" type="email" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold">Password</label>
+                        <input name="password" type="password" class="form-control" required />
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input name="rememberMe" type="checkbox" class="form-check-input" value="true" />
+                        <label class="form-check-label">Remember Me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 shadow-sm mt-3">Sign In</button>
+                    <p class="text-center mt-3"><a asp-action="Register">Don't have an account? Create one!</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
